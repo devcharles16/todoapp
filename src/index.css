@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@import "tailwindcss";
+
+/* ------- Base ------- */
+body { @apply bg-slate-50 text-slate-900 antialiased; }
+h1, h2, h3 { @apply tracking-tight font-bold; }
+:focus-visible { @apply outline-none ring-2 ring-indigo-500/70 ring-offset-2 ring-offset-white; }
+
+/* ------- Components ------- */
+.card { @apply rounded-2xl border border-slate-200 bg-white p-5 shadow-sm; }
+.card-hover { @apply transition-shadow hover:shadow-md; }
+
+/* Define reusable utilities (v4) */
+@utility btn {
+  @apply inline-flex items-center justify-center rounded-2xl px-4 h-11 text-sm font-medium transition-colors;
+}
+@utility btn-primary {
+  @apply btn bg-indigo-600 text-white hover:bg-indigo-700;
+}
+@utility btn-outline {
+  @apply btn border border-slate-300 hover:bg-slate-50;
+}
+
+.input, .select, .textarea {
+  @apply rounded-xl border border-slate-300 bg-white text-slate-900
+         focus:outline-none focus:ring-2 focus:ring-indigo-500
+         placeholder:text-slate-400;
+}
+.input, .select { @apply h-11 px-3; }
+.textarea { @apply p-3; }
+
+.pill { @apply inline-flex items-center rounded-full bg-slate-100 px-2 py-1 text-xs text-slate-700; }
+.filter-btn { @apply h-9 rounded-xl px-3 text-sm hover:bg-slate-100; }
+.filter-btn.active { @apply bg-indigo-600 text-white; }
+
+/* ------- Utilities ------- */
+.anchor-offset { scroll-margin-top: 5rem; }
+@keyframes fadeInUp { from { opacity:0; transform: translateY(10px);} to { opacity:1; transform: translateY(0);} }
+.fade-in-up { animation: fadeInUp .4s ease both; }
